@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Calendar, MapPin, Award, BookOpen, Quote, Shield, Swords } from 'lucide-react';
+import { X, Calendar, MapPin, Award, BookOpen, Quote, Shield, Swords, Sparkles } from 'lucide-react';
 
 export default function ModalDetail({ item, onClose }) {
   useEffect(() => {
@@ -68,13 +68,74 @@ export default function ModalDetail({ item, onClose }) {
         </div>
 
         <div className="modal-body">
+          {/* Animated Historical Visual Image */}
+          {item.image && (
+            <div className="modal-image-wrapper">
+              <img
+                src={item.image}
+                alt={item.imageCaption || item.title || item.name}
+                className="modal-hero-image"
+              />
+              <div className="modal-image-overlay">
+                <span className="modal-image-caption">
+                  <Sparkles size={14} className="text-gold" />
+                  {item.imageCaption || "Tư Liệu Trực Quan Lịch Sử"}
+                </span>
+              </div>
+            </div>
+          )}
+
           {/* Main Description */}
           <div className="modal-section-card">
             <div className="modal-section-title">
               <BookOpen size={18} className="text-gold" />
               <span>Nội Dung & Diễn Biến Sự Kiện:</span>
             </div>
-            <p className="modal-text-content">{item.desc || item.description || item.feats}</p>
+            <div className="modal-text-content">
+              {(item.longDesc || item.desc || item.description || item.feats || '')
+                .split('\n\n')
+                .map((block, bIdx) => {
+                  const lines = block.split('\n');
+                  return (
+                    <div key={bIdx} className="modal-content-block">
+                      {lines.map((line, lIdx) => {
+                        const trimmed = line.trim();
+                        if (!trimmed) return null;
+                        if (trimmed.startsWith('•')) {
+                          const parts = trimmed.substring(1).trim().split(':');
+                          return (
+                            <div key={lIdx} className="modal-bullet-item">
+                              <span className="bullet-diamond">❖</span>
+                              <div className="bullet-content">
+                                {parts.length > 1 ? (
+                                  <>
+                                    <strong className="text-gold-300">{parts[0]}:</strong>
+                                    <span>{parts.slice(1).join(':')}</span>
+                                  </>
+                                ) : (
+                                  <span>{trimmed.substring(1).trim()}</span>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        } else if (trimmed.endsWith(':') || (lIdx === 0 && lines.length > 1 && !trimmed.startsWith('•'))) {
+                          return (
+                            <h4 key={lIdx} className="modal-subheading text-gold-gradient">
+                              {trimmed}
+                            </h4>
+                          );
+                        } else {
+                          return (
+                            <p key={lIdx} className="modal-paragraph">
+                              {trimmed}
+                            </p>
+                          );
+                        }
+                      })}
+                    </div>
+                  );
+                })}
+            </div>
           </div>
 
           {/* Quote if hero or milestone */}

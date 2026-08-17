@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, Menu, X, Search, Shield, Sparkles } from 'lucide-react';
-import { audioEngine } from '../utils/audio';
+import { Volume2, VolumeX, SkipForward, Menu, X, Search, Music, Disc } from 'lucide-react';
+import { audioEngine, PLAYLIST } from '../utils/audio';
 
 export default function Navbar({ onSearchClick, searchQuery, setSearchQuery }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [currentTrack, setCurrentTrack] = useState(PLAYLIST[0]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showSearchInput, setShowSearchInput] = useState(false);
+  const [showPlaylistDropdown, setShowPlaylistDropdown] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,9 +18,26 @@ export default function Navbar({ onSearchClick, searchQuery, setSearchQuery }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const unsubscribe = audioEngine.subscribe((state) => {
+      setIsPlayingAudio(state.isPlaying);
+      setCurrentTrack(state.currentTrack);
+    });
+    return unsubscribe;
+  }, []);
+
   const handleToggleAudio = () => {
-    const playing = audioEngine.toggle();
-    setIsPlayingAudio(playing);
+    audioEngine.toggle();
+  };
+
+  const handleNextTrack = (e) => {
+    e.stopPropagation();
+    audioEngine.nextTrack();
+  };
+
+  const handleSelectTrack = (index) => {
+    audioEngine.selectTrack(index);
+    setShowPlaylistDropdown(false);
   };
 
   const navLinks = [
@@ -80,25 +99,39 @@ export default function Navbar({ onSearchClick, searchQuery, setSearchQuery }) {
             </button>
           </div>
 
-          {/* Audio Ambient Button */}
-          <button
-            onClick={handleToggleAudio}
-            className={`nav-action-btn audio-btn ${isPlayingAudio ? 'playing' : ''}`}
-            title={isPlayingAudio ? "Tắt âm hưởng truyền thống" : "Bật âm hưởng Hào khí Việt Nam"}
-            aria-label="Bật tắt âm thanh"
-          >
-            {isPlayingAudio ? <Volume2 size={18} /> : <VolumeX size={18} />}
-            <span className="audio-label desktop-only">
-              {isPlayingAudio ? "Âm Hưởng: Bật" : "Âm Hưởng"}
-            </span>
-            {isPlayingAudio && (
-              <span className="sound-wave-bars">
-                <span className="bar bar-1"></span>
-                <span className="bar bar-2"></span>
-                <span className="bar bar-3"></span>
+          {/* Audio Player Controls */}
+          <div className="audio-control-group">
+            <button
+              onClick={handleToggleAudio}
+              className={`nav-action-btn audio-btn ${isPlayingAudio ? 'playing' : ''}`}
+              title={isPlayingAudio ? `Đang phát: ${currentTrack.title}` : "Bật nhạc nền hào khí"}
+              aria-label="Bật tắt âm thanh"
+            >
+              {isPlayingAudio ? <Volume2 size={18} /> : <VolumeX size={18} />}
+              <span className="audio-label desktop-only">
+                {isPlayingAudio ? "Âm Thanh: Bật" : "Âm Thanh"}
               </span>
+              {isPlayingAudio && (
+                <span className="sound-wave-bars">
+                  <span className="bar bar-1"></span>
+                  <span className="bar bar-2"></span>
+                  <span className="bar bar-3"></span>
+                </span>
+              )}
+            </button>
+
+            {/* Next Track Switcher */}
+            {isPlayingAudio && (
+              <button
+                onClick={handleNextTrack}
+                className="nav-action-btn audio-next-btn desktop-only"
+                title="Chuyển bài hát tiếp theo"
+                aria-label="Bài tiếp theo"
+              >
+                <SkipForward size={15} />
+              </button>
             )}
-          </button>
+          </div>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -139,14 +172,35 @@ export default function Navbar({ onSearchClick, searchQuery, setSearchQuery }) {
             ))}
           </div>
 
+          {/* Mobile Audio & Playlist Selector */}
           <div className="mobile-audio-section">
+            <div className="mobile-audio-title">
+              <Music size={16} className="text-gold" />
+              <span>Âm Thanh Hào Khí:</span>
+            </div>
+
             <button
               onClick={handleToggleAudio}
               className={`btn-imperial-primary full-width ${isPlayingAudio ? 'active' : ''}`}
             >
               {isPlayingAudio ? <Volume2 size={18} /> : <VolumeX size={18} />}
-              {isPlayingAudio ? "Đang Phát Âm Hưởng Hào Khí" : "Bật Âm Hưởng Sử Thi (Ngũ Cung)"}
+              {isPlayingAudio ? `Đang Phát: ${currentTrack.title}` : "Bật Âm Thanh Hào Khí"}
             </button>
+
+            {/* Playlist options */}
+            <div className="mobile-playlist-list">
+              {PLAYLIST.map((track, idx) => (
+                <button
+                  key={track.id}
+                  className={`mobile-playlist-item ${currentTrack.id === track.id && isPlayingAudio ? 'active' : ''}`}
+                  onClick={() => handleSelectTrack(idx)}
+                >
+                  <Disc size={15} />
+                  <span>{track.title}</span>
+                  {currentTrack.id === track.id && isPlayingAudio && <span className="playing-dot">●</span>}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       )}

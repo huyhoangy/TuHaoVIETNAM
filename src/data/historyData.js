@@ -13,26 +13,41 @@ export const HISTORICAL_ERAS = [
     details: [
       {
         year: "2879 TCN",
-        title: "Kinh Dương Vương lập nước Xích Quỷ",
-        desc: "Kinh Dương Vương lên ngôi lập nhà nước Xích Quỷ sơ khai, sau truyền cho Lạc Long Quân, kết duyên cùng Âu Cơ mở ra dòng dõi con Rồng cháu Tiên.",
-        location: "Khu vực Bắc Bộ và Bắc Trung Bộ ngày nay",
-        significance: "Cội nguồn tâm linh và bản sắc dân tộc của người Việt.",
+        title: "Kinh Dương Vương lập nước Xích Quỷ & Truyền thuyết Con Rồng Cháu Tiên",
+        desc: "Kinh Dương Vương lập nhà nước Xích Quỷ sơ khai, sau truyền cho Lạc Long Quân kết duyên cùng Âu Cơ sinh ra bọc trăm trứng, mở đầu cho dòng giống Con Rồng Cháu Tiên và cội nguồn hai tiếng Đồng Bào thiêng liêng.",
+        longDesc: "Kinh Dương Vương lên ngôi lập nhà nước Xích Quỷ sơ khai (2879 TCN), sau truyền ngôi cho con trai là Sùng Lãm (Lạc Long Quân). Lạc Long Quân vốn dòng dõi Rồng ở chốn thủy phủ, có sức mạnh phi thường và tài trừ yêu diệt quái: diệt Ngư Tinh ở biển Đông, Hồ Tinh ở đầm Tây Hồ và Mộc Tinh ở rừng rậm Phong Châu giúp nhân dân an cư lạc nghiệp.\n\nSau đó, Lạc Long Quân kết duyên cùng Tiên nữ Âu Cơ (con gái Đế Lai ở chốn non cao), sinh ra một bọc trăm trứng, nở thành 100 người con trai khôi ngô, tuấn tú lạ thường. Về sau, Lạc Long Quân nói với Âu Cơ: 'Ta là loài Rồng dưới nước, nàng là giống Tiên trên núi, phong thổ khác nhau, khó ở cùng nhau lâu dài'. Hai người quyết định chia 50 người con theo cha xuống biển khơi khai phá duyên hải, 50 người con theo mẹ lên non cao khai hoang rừng núi, hẹn ước tương trợ lẫn nhau khi hữu sự.\n\nNgười con cả ở lại đất Phong Châu được tôn lên làm vua, lấy hiệu là Hùng Vương, lập nên nhà nước Văn Lang mở đầu thời đại 18 đời Vua Hùng dựng nước.",
+        location: "Khu vực Bắc Bộ và Bắc Trung Bộ (Phong Châu - Đầm Tây Hồ - Biển Đông)",
+        image: "/laclongquan.jpg",
+        imageCaption: "Truyền Thuyết Đức Lạc Long Quân & Mẫu Âu Cơ (Con Rồng Cháu Tiên)",
+        significance: "Cội nguồn tâm linh thiêng liêng khởi phát hai tiếng 'Đồng Bào' (cùng sinh ra từ một bọc trăm trứng), biểu tượng bất diệt cho tinh thần đại đoàn kết dân tộc và niềm tự hào mang dòng máu Lạc Hồng 'Con Rồng Cháu Tiên'.",
+        quote: "Ta là giống Rồng, nàng là giống Tiên, thủy hỏa tương khắc, khó ở cùng nhau lâu dài... Nay chia 50 con theo cha về biển, 50 con theo mẹ lên núi, chia nhau cai quản các xứ, khi có việc thì cùng nhau tương trợ, đừng quên lời hẹn!",
+        quoteAuthor: "Lời ước thề của Đức Lạc Long Quân & Mẫu Âu Cơ",
         icon: "Crown"
       },
       {
         year: "Thế kỷ VII TCN",
         title: "18 Đời Vua Hùng & Nhà nước Văn Lang",
-        desc: "Thủ lĩnh bộ lạc Văn Lang thống nhất 15 bộ lạc, lập nên nhà nước Văn Lang, đóng đô ở Phong Châu (Phú Thọ). Nền văn minh lúa nước và văn hóa Đông Sơn với Trống đồng đạt tới đỉnh cao.",
-        location: "Phong Châu (Phú Thọ ngày nay)",
-        significance: "Nhà nước đầu tiên được xác lập trong lịch sử dân tộc Việt Nam.",
+        desc: "Bộ lạc Văn Lang quy tụ 15 bộ lạc lập nên nhà nước đầu tiên trong lịch sử Việt Nam, định đô tại Phong Châu (Phú Thọ), mở ra nền văn minh lúa nước và văn hóa Đông Sơn rực rỡ.",
+        image: "/vuahung.jpg",
+        imageCaption: "Quốc Tổ Vua Hùng & Thời Đại Dựng Nước Văn Lang",
+        longDesc: "Bối Cảnh Ra Đời:\nSau thời kỳ tiền sử (trải qua các nền văn hóa Phùng Nguyên, Đồng Đậu, Gò Mun), người Việt cổ đã định cư canh tác nông nghiệp lúa nước và chăn nuôi ổn định. Khi xã hội bắt đầu phân hóa giàu nghèo và xuất hiện nhu cầu trị thủy, bảo vệ mùa màng, con trưởng của Lạc Long Quân và Âu Cơ lên ngôi lập ra nhà nước Văn Lang (khoảng thế kỷ VII TCN), mở đầu thời đại Hồng Bàng rực rỡ.\n\nDiễn Biến Hình Thành & Tổ Chức Chính Quyền:\n• Liên minh 15 bộ lạc: Bộ lạc Văn Lang nhờ đất đai phì nhiêu, dân đông, quân mạnh đã dùng cả uy tín và sức mạnh để liên kết các bộ lạc thành một liên minh thống nhất rộng lớn.\n• Bộ máy quản lý sơ khai: Vua Hùng là người đứng đầu nắm quyền tối cao về quân sự và chính trị. Giúp việc cho vua có Lạc Hầu (quản việc chính trị) và Lạc Tướng (quản lý các bộ lạc, địa phương), tạo nên mô hình quản lý tập trung sơ khai.\n• Kinh đô Phong Châu (Phú Thọ): Được chọn định đô tại vị trí chiến lược ngã ba sông, vừa thuận tiện phòng thủ, vừa là đầu mối giao thương và là trung tâm tổ chức các nghi lễ thiêng liêng củng cố uy tín triều đình.",
+        location: "Phong Châu (Khu di tích Đền Hùng, Phú Thọ ngày nay)",
+        significance: "Bước ngoặt lịch sử vĩ đại: Đánh dấu việc chuyển từ mô hình bộ lạc phân tán sang nhà nước thống nhất đầu tiên của người Việt; củng cố sức mạnh đoàn kết chống giặc ngoại xâm, chế ngự thiên tai và đặt nền móng thể chế lâu dài cho các triều đại mai sau.",
+        quote: "Các Vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước.",
+        quoteAuthor: "Chủ tịch Hồ Chí Minh (Lời dặn tại Đền Hùng năm 1954)",
         icon: "Flame"
       },
       {
         year: "257 TCN - 179 TCN",
         title: "Thục Phán An Dương Vương & Nước Âu Lạc",
-        desc: "Hợp nhất Lạc Việt và Tây Âu thành lập nước Âu Lạc. Dời đô xuống đồng bằng, xây dựng Thành Cổ Loa hình xoáy ốc xoắn 9 vòng độc đáo và chế tác nỏ Liên Châu bắn một phát nhiều mũi tên.",
-        location: "Cổ Loa (Đông Anh, Hà Nội)",
-        significance: "Bước tiến vượt bậc về quân sự, phòng thủ và kiến trúc thành lũy.",
+        desc: "Hợp nhất Âu Việt và Lạc Việt lập nên nhà nước Âu Lạc, dời đô về đồng bằng xây dựng Thành Cổ Loa xoáy ốc 9 vòng độc đáo cùng nỏ thần Liên Châu bất khả xâm phạm.",
+        image: "/anduongvuong.jpg",
+        imageCaption: "Thục Phán An Dương Vương & Thành Cổ Loa Lịch Sử",
+        longDesc: "Bối Cảnh Ra Đời & Thời Thế Trước Khi Dựng Thành:\nSau khi lãnh đạo quân dân đánh bại 50 vạn quân Tần xâm lược, Thục Phán lên ngôi xưng An Dương Vương, hợp nhất hai bộ tộc Âu Việt và Lạc Việt thành lập nước Âu Lạc. Đất nước mới mở rộng bờ cõi nhưng bộ máy cai trị còn sơ khai trong khi phương Bắc vẫn dòm ngó, đòi hỏi triều đình phải nhanh chóng xây dựng một trung tâm vừa vững để trị nước, vừa chắc để chống giặc.\n\nDiễn Biến & Đỉnh Cao Chiến Thuật Thành Cổ Loa:\n• Xây dựng Thành Cổ Loa hình xoáy ốc: Vua chọn vùng đất đắc địa Cổ Loa (Đông Anh, Hà Nội) đắp thành 9 vòng xoắn ốc kiên cố, hào sâu bao quanh kết hợp thủy bộ liên hoàn, tạo nên tòa thành quân sự đồ sộ bậc nhất.\n• Chế tác Nỏ Thần Liên Châu (Truyền thuyết Thần Kim Quy): Tướng quân Cao Lỗ sáng chế nỏ thần bắn một phát ra hàng trăm mũi tên đồng sắc nhọn, kết hợp yếu tố tâm linh Thần Kim Quy giúp củng cố tuyệt đối niềm tin của quân dân và uy quyền triều đình.\n• Ý đồ chiến lược: Biến Cổ Loa thành pháo đài phòng thủ kiên cố, vừa là 'trái tim' chính trị quản lý đất nước, vừa bảo đảm an ninh quốc gia trước mọi mưu đồ xâm lăng.",
+        location: "Kinh đô Cổ Loa (Đông Anh, Hà Nội ngày nay)",
+        significance: "Ý nghĩa lịch sử sâu sắc: Khẳng định chủ quyền độc lập của nước Âu Lạc, nâng cao vị thế và sức mạnh quân sự khiến các thế lực bên ngoài phải kiêng dè; để lại di sản kiến trúc quân sự thành lũy xoắn ốc độc nhất vô nhị trong lịch sử cổ đại Đông Nam Á.",
+        quote: "Giữ được nỏ thần thì giữ được nước, mất nỏ thần thì mất nước.",
+        quoteAuthor: "Lời tướng quân Cao Lỗ khuyên can An Dương Vương",
         icon: "Shield"
       }
     ]
