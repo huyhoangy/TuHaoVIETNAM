@@ -101,11 +101,13 @@ export default function ModalDetail({ item, onClose }) {
                       {lines.map((line, lIdx) => {
                         const trimmed = line.trim();
                         if (!trimmed) return null;
-                        if (trimmed.startsWith('•')) {
-                          const parts = trimmed.substring(1).trim().split(':');
+                        if (trimmed.startsWith('•') || trimmed.startsWith('-') || trimmed.startsWith('–')) {
+                          const isSub = trimmed.startsWith('-') || trimmed.startsWith('–');
+                          const contentText = trimmed.replace(/^[•\-–]\s*/, '');
+                          const parts = contentText.split(':');
                           return (
-                            <div key={lIdx} className="modal-bullet-item">
-                              <span className="bullet-diamond">❖</span>
+                            <div key={lIdx} className={isSub ? "modal-bullet-item modal-sub-bullet-item" : "modal-bullet-item"}>
+                              <span className={isSub ? "bullet-diamond sub-diamond" : "bullet-diamond"}>{isSub ? "▸" : "❖"}</span>
                               <div className="bullet-content">
                                 {parts.length > 1 ? (
                                   <>
@@ -113,12 +115,12 @@ export default function ModalDetail({ item, onClose }) {
                                     <span>{parts.slice(1).join(':')}</span>
                                   </>
                                 ) : (
-                                  <span>{trimmed.substring(1).trim()}</span>
+                                  <span>{contentText}</span>
                                 )}
                               </div>
                             </div>
                           );
-                        } else if (trimmed.endsWith(':') || (lIdx === 0 && lines.length > 1 && !trimmed.startsWith('•'))) {
+                        } else if ((trimmed.endsWith(':') && trimmed.length < 80) || (lIdx === 0 && lines.length > 1 && !trimmed.startsWith('•') && !trimmed.startsWith('-') && !trimmed.startsWith('–'))) {
                           return (
                             <h4 key={lIdx} className="modal-subheading text-gold-gradient">
                               {trimmed}
