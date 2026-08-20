@@ -46,10 +46,10 @@ export default function ModalDetail({ item, onClose }) {
           </div>
 
           <h2 className="modal-title text-gold-gradient">
-            {item.title || item.name}
+            {isHero ? item.name : (item.title || item.name)}
           </h2>
 
-          {item.title && isHero && (
+          {item.title && isHero && item.title !== item.name && (
             <div className="modal-subtitle">{item.title}</div>
           )}
 

@@ -45,7 +45,7 @@ export default function Footer() {
             <h4 className="footer-heading">Khám Phá Sử Việt</h4>
             <ul className="footer-links-list">
               <li><a href="#timeline">Dòng Thời Gian 4.000 Năm</a></li>
-              <li><a href="#heroes">Bách Gia Danh Nhân & Vĩ Nhân</a></li>
+              <li><a href="#heroes">Anh Hùng Dân Tộc Tiêu Biểu</a></li>
               <li><a href="#battles">Chiến Công Hiển Hách</a></li>
               <li><a href="#declarations">Tứ Đại Tuyên Ngôn Độc Lập</a></li>
               <li><a href="#treasures">Di Sản & Bảo Vật Quốc Gia</a></li>

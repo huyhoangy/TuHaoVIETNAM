@@ -184,6 +184,8 @@ body, html {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-imperial-primary {

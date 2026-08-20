@@ -42,7 +42,7 @@ export default function Navbar({ onSearchClick, searchQuery, setSearchQuery }) {
 
   const navLinks = [
     { name: "Dòng Lịch Sử", href: "#timeline" },
-    { name: "Danh Nhân Kiệt Xuất", href: "#heroes" },
+    { name: "Anh Hùng Dân Tộc Tiêu Biểu", href: "#heroes" },
     { name: "Chiến Công Hiển Hách", href: "#battles" },
     { name: "Tuyên Ngôn Độc Lập", href: "#declarations" },
     { name: "Di Sản Quốc Gia", href: "#treasures" },

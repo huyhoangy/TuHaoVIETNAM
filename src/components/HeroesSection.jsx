@@ -19,12 +19,12 @@ export default function HeroesSection({ onSelectHero, searchQuery }) {
       <div className="container">
         {/* Section Header */}
         <div className="section-header">
-          <span className="section-subtitle">DANH TƯỚNG & VĨ NHÂN</span>
+          <span className="section-subtitle">DANH TƯỚNG & ANH HÙNG HÀO KIỆT</span>
           <h2 className="section-title">
-            <span className="text-gold-gradient">Bách Gia Vĩ Nhân</span> Sử Việt
+            <span className="text-gold-gradient">Anh Hùng Dân Tộc</span> Tiêu Biểu
           </h2>
           <p className="section-desc">
-            Những bậc anh hùng hào kiệt, danh nhân văn hóa lỗi lạc đã khắc tên mình vào non sông 
+            Những bậc anh hùng hào kiệt, danh tướng lẫy lừng đã khắc tên mình vào non sông 
             bằng đức độ, tài năng và lòng yêu nước nồng nàn.
           </p>
           <div className="dongson-divider">

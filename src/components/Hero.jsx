@@ -48,7 +48,7 @@ export default function Hero({ onExploreClick, searchQuery, setSearchQuery }) {
             </a>
             <a href="#heroes" className="btn-imperial-outline">
               <Shield size={18} />
-              <span>Bách Gia Vĩ Nhân</span>
+              <span>Anh Hùng Dân Tộc Tiêu Biểu</span>
             </a>
           </div>
 
@@ -86,12 +86,21 @@ export default function Hero({ onExploreClick, searchQuery, setSearchQuery }) {
             />
           </div>
           <div className="hero-floating-quote glass-panel animate-float">
-            <div className="quote-symbol">❝</div>
-            <p className="quote-text">
-              Dân ta phải biết sử ta,<br />
-              Cho tường gốc tích nước nhà Việt Nam.
-            </p>
-            <div className="quote-author">— Chủ tịch Hồ Chí Minh</div>
+            <div className="quote-avatar-wrap">
+              <img
+                src="/bacho.png"
+                alt="Chủ tịch Hồ Chí Minh"
+                className="quote-avatar-img"
+              />
+            </div>
+            <div className="quote-body">
+              <div className="quote-symbol">❝</div>
+              <p className="quote-text">
+                <span className="quote-line">Dân ta phải biết sử ta,</span>
+                <span className="quote-line">Cho tường gốc tích nước nhà Việt Nam.</span>
+              </p>
+              <div className="quote-author">— Chủ tịch Hồ Chí Minh</div>
+            </div>
           </div>
         </div>
       </div>
