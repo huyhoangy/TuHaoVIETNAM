@@ -942,43 +942,79 @@ export const BATTLES_DATA = [
   }
 ];
 
-// Di Sản & Bảo Vật Quốc Gia
+// Di Sản & Bảo Vật Quốc Gia (UNESCO Vinh Danh)
 export const TREASURES_DATA = [
   {
     id: "treasure-1",
-    name: "Trống Đồng Ngọc Lũ & Văn Hóa Đông Sơn",
-    period: "Thế kỷ VII - II TCN",
-    category: "Bảo Vật Quốc Gia Đặc Biệt",
-    image: "https://images.unsplash.com/photo-1599707303398-842247953288?auto=format&fit=crop&w=600&q=80",
-    desc: "Đỉnh cao tuyệt mỹ của kỹ nghệ luyện kim đúc đồng thời dựng nước. Hoa văn ngôi sao 14 cánh, chim lạc bay lượn, cảnh giã gạo, múa vũ trang phản ánh thế giới quan và đời sống sinh động của cư dân Văn Lang.",
-    location: "Bảo tàng Lịch sử Quốc gia (Hà Nội)"
+    name: "Vịnh Hạ Long",
+    period: "1994, 2000 (UNESCO Vinh Danh)",
+    category: "Di Sản Thiên Nhiên Thế Giới (UNESCO)",
+    location: "Tỉnh Quảng Ninh",
+    desc: "Sở hữu khoảng 1.969 hòn đảo đá vôi muôn hình vạn trạng phủ kín rừng xanh mọc lên giữa làn nước biếc hùng vĩ và độc nhất vô nhị. Là nơi chứng kiến những bước ngoặt lịch sử địa chất kiến tạo hàng trăm triệu năm của Trái Đất. Được UNESCO công nhận Di sản Thiên nhiên Thế giới lần đầu năm 1994 (về cảnh quan thẩm mỹ nổi bật toàn cầu) và tái công nhận năm 2000 (về giá trị địa chất, địa mạo đặc sắc).",
+    badge: "Kỳ Quan Thiên Nhiên"
   },
   {
     id: "treasure-2",
-    name: "82 Bia Tiến Sĩ Văn Miếu - Quốc Tử Giám",
-    period: "1484 - 1780 (Thời Lê - Mạc)",
-    category: "Di Sản Tư Liệu Thế Giới (UNESCO)",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
-    desc: "Khắc tên 1.304 vị đỗ đại khoa qua 82 khoa thi dưới triều Lê - Mạc trên lưng rùa đá. Khắc ghi chân lý bất hủ: 'Hiền tài là nguyên khí của quốc gia, nguyên khí thịnh thì thế nước mạnh...'.",
-    location: "Văn Miếu - Quốc Tử Giám (Hà Nội)"
+    name: "Vườn Quốc Gia Phong Nha – Kẻ Bàng",
+    period: "2003, 2015 (UNESCO Vinh Danh)",
+    category: "Di Sản Thiên Nhiên Thế Giới (UNESCO)",
+    location: "Tỉnh Quảng Bình",
+    desc: "Trải rộng trên 200.000 ha thuộc địa phận các huyện Quảng Ninh, Bố Trạch, Tuyên Hóa và Minh Hóa (cách TP Đồng Hới 50km về phía Tây Bắc). Sở hữu hệ thống hang động karst cổ nhất châu Á (hơn 400 triệu năm), cảnh quan kỳ vĩ huyền bí cùng tính đa dạng sinh học vô cùng phong phú; được UNESCO vinh danh Di sản Thiên nhiên Thế giới vào tháng 7/2003 và mở rộng năm 2015.",
+    badge: "Vương Quốc Hang Động"
   },
   {
     id: "treasure-3",
-    name: "Hoàng Thành Thăng Long",
-    period: "Thế kỷ XI - Hiện đại",
+    name: "Hoàng Thành Thăng Long – Hà Nội",
+    period: "2010 (Thế kỷ VII – Hiện đại)",
     category: "Di Sản Văn Hóa Thế Giới (UNESCO)",
-    image: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=600&q=80",
-    desc: "Trung tâm quyền lực chính trị liên tục suốt hơn 1.300 năm của nước Đại Việt qua các triều Lý, Trần, Lê, Mạc, Nguyễn đến thời đại Hồ Chí Minh. Nơi lưu giữ vô số tầng văn hóa quý báu.",
-    location: "Ba Đình, Hà Nội"
+    location: "Ba Đình, Hà Nội",
+    desc: "Quần thể di tích đồ sộ gắn kết liền mạch với lịch sử kinh thành Thăng Long – Hà Nội từ thời Tiền Thăng Long (thế kỷ VII), Đinh – Tiền Lê, phát triển rực rỡ dưới thời Lý, Trần, Lê sơ, Mạc, Lê Trung Hưng đến thời Nguyễn. Là trung tâm quyền lực chính trị - văn hóa liên tục suốt hơn 13 thế kỷ của nước Đại Việt, được UNESCO vinh danh Di sản Văn hóa Thế giới năm 2010.",
+    badge: "Kinh Đô Ngàn Năm"
   },
   {
     id: "treasure-4",
-    name: "Quần Thể Di Tích Cố Đô Huế",
-    period: "1802 - 1945",
+    name: "Thành Nhà Hồ",
+    period: "2011 (Xây dựng năm 1397)",
     category: "Di Sản Văn Hóa Thế Giới (UNESCO)",
-    image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80",
-    desc: "Kinh đô cuối cùng của triều đại phong kiến Việt Nam với hệ thống thành quách, cung điện ngọ môn, lăng tẩm hoàng gia và Nhã nhạc Cung đình Huế đạt đến đỉnh cao kiến trúc Á Đông.",
-    location: "Thừa Thiên Huế"
+    location: "Huyện Vĩnh Lộc, Tỉnh Thanh Hóa",
+    desc: "Công trình quân sự và kiến trúc bằng đá độc đáo mang giá trị nổi bật toàn cầu, được xây dựng năm 1397 bởi Hồ Quý Ly. Từng là kinh đô của nước Đại Ngu (1400 – 1407) với các tên gọi An Tôn, Tây Đô, Tây Kinh. Toàn bộ tường thành được ghép bằng các phiến đá vôi khổng lồ không dùng vữa mà vẫn vững chãi qua hơn 6 thế kỷ; được UNESCO công nhận là Di sản Văn hóa Thế giới ngày 27/6/2011.",
+    badge: "Kiệt Tác Kiến Trúc Đá"
+  },
+  {
+    id: "treasure-5",
+    name: "Quần Thể Di Tích Cố Đô Huế",
+    period: "1993 (Thời Nguyễn 1802 – 1945)",
+    category: "Di Sản Văn Hóa Thế Giới (UNESCO)",
+    location: "Thành phố Huế, Tỉnh Thừa Thiên Huế",
+    desc: "Nằm dọc hai bờ sông Hương thơ mộng, là trung tâm văn hóa, chính trị, kinh tế và kinh đô của Việt Nam dưới triều Nguyễn (1802 – 1945). Quần thể lưu giữ hệ thống thành quách, cung điện nguy nga, lăng tẩm hoàng gia và Nhã nhạc Cung đình. Là di sản đầu tiên của Việt Nam được UNESCO công nhận Di sản Văn hóa Thế giới (tháng 11/1993), khẳng định tầm vóc văn hóa toàn cầu của dân tộc.",
+    badge: "Cố Đô Triều Nguyễn"
+  },
+  {
+    id: "treasure-6",
+    name: "Đô Thị Cổ Hội An",
+    period: "1999 (Thương cảng thế kỷ XVI – XIX)",
+    category: "Di Sản Văn Hóa Thế Giới (UNESCO)",
+    location: "Thành phố Hội An, Tỉnh Quảng Nam",
+    desc: "Kiểu mẫu thương cảng truyền thống Đông Nam Á duy nhất tại Việt Nam và hiếm có trên thế giới được bảo tồn gần như nguyên vẹn với hơn 1.000 di tích kiến trúc: nhà cổ, hội quán, đình chùa, miếu mạo, nhà thờ tộc, giếng cổ, cầu cổ... Nơi giao thoa rực rỡ giữa bản sắc nghệ thuật truyền thống Việt Nam với các nền văn hóa phương Đông (Nhật Bản, Trung Hoa) và phương Tây; được UNESCO công nhận vào tháng 12/1999.",
+    badge: "Thương Cảng Di Sản"
+  },
+  {
+    id: "treasure-7",
+    name: "Thánh Địa Mỹ Sơn",
+    period: "1999 (Thế kỷ IV – XIII)",
+    category: "Di Sản Văn Hóa Thế Giới (UNESCO)",
+    location: "Huyện Duy Xuyên, Tỉnh Quảng Nam",
+    desc: "Tọa lạc trong thung lũng kín được bao bọc bởi đồi núi hùng vĩ, là thánh địa tôn giáo đỉnh cao với hơn 70 công trình đền tháp của nền văn minh Chămpa cổ. Kết tinh những giá trị lịch sử, văn hóa, kiến trúc nghệ thuật điêu khắc gạch nung độc đáo phát triển liên tục suốt 9 thế kỷ (thế kỷ IV – XIII), sánh ngang với các quần thể đền tháp vĩ đại Angkor, Pagan, Borobudur; được UNESCO công nhận vào tháng 12/1999.",
+    badge: "Thánh Địa Văn Minh Chămpa"
+  },
+  {
+    id: "treasure-8",
+    name: "Quần Thể Danh Thắng Tràng An",
+    period: "2014 (Di sản Thế giới Hỗn hợp Đầu tiên)",
+    category: "Di Sản Hỗn Hợp Văn Hóa & Thiên Nhiên (UNESCO)",
+    location: "Tỉnh Ninh Bình",
+    desc: "Quần thể rộng 2.000 ha với cảnh quan karst nhiệt đới ngập nước tuyệt mỹ, các tháp karst sừng sững, hang động kỳ ảo uốn lượn bên cạnh các di tích lịch sử linh thiêng gắn liền với Cố đô Hoa Lư và chùa Bái Đính. Tháng 6/2014, Tràng An vinh dự được UNESCO công nhận là Di sản Văn hóa và Thiên nhiên Thế giới — trở thành Di sản Thế giới Kép đầu tiên và duy nhất tại Việt Nam cũng như Đông Nam Á.",
+    badge: "Di Sản Kép Độc Nhất"
   }
 ];
 

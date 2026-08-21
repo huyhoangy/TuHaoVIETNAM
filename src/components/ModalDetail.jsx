@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Calendar, MapPin, Award, BookOpen, Quote, Shield, Swords, Sparkles } from 'lucide-react';
+import { X, Calendar, MapPin, Award, BookOpen, Quote, Shield, Swords, Sparkles, Target } from 'lucide-react';
 
 export default function ModalDetail({ item, onClose }) {
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function ModalDetail({ item, onClose }) {
         <div className="modal-header">
           <div className="modal-badge-row">
             <span className="badge-imperial">
-              {item.badge || item.eraName || "Tư Liệu Lịch Sử"}
+              {item.badge || item.category || item.eraName || "Tư Liệu Lịch Sử"}
             </span>
             {item.eraPeriod && (
               <span className="modal-period-text">
@@ -43,6 +43,11 @@ export default function ModalDetail({ item, onClose }) {
                 <Calendar size={14} /> {item.years}
               </span>
             )}
+            {item.period && (
+              <span className="modal-period-text">
+                <Calendar size={14} /> {item.period}
+              </span>
+            )}
           </div>
 
           <h2 className="modal-title text-gold-gradient">
@@ -51,6 +56,14 @@ export default function ModalDetail({ item, onClose }) {
 
           {item.title && isHero && item.title !== item.name && (
             <div className="modal-subtitle">{item.title}</div>
+          )}
+
+          {item.author && (
+            <div className="modal-subtitle">Tác giả: <strong>{item.author}</strong></div>
+          )}
+
+          {item.commander && (
+            <div className="modal-subtitle">Thống Lĩnh: <strong>{item.commander}</strong></div>
           )}
 
           {item.location && (
@@ -140,6 +153,17 @@ export default function ModalDetail({ item, onClose }) {
             </div>
           </div>
 
+          {/* Battle Tactic if battle */}
+          {item.tactic && (
+            <div className="modal-section-card">
+              <div className="modal-section-title">
+                <Target size={18} className="text-gold" />
+                <span>Chiến Thuật Quân Sự Đột Phá:</span>
+              </div>
+              <p className="modal-paragraph">{item.tactic}</p>
+            </div>
+          )}
+
           {/* Quote if hero or milestone */}
           {item.quote && (
             <div className="modal-quote-box">
@@ -151,14 +175,14 @@ export default function ModalDetail({ item, onClose }) {
             </div>
           )}
 
-          {/* Significance */}
-          {item.significance && (
+          {/* Significance or Result */}
+          {(item.significance || item.result) && (
             <div className="modal-significance-box">
               <div className="significance-title">
                 <Award size={18} className="text-crimson" />
-                <span>Ý Nghĩa Đối Với Lịch Sử Dân Tộc:</span>
+                <span>{item.result ? "Kết Quả & Ý Nghĩa Lịch Sử:" : "Ý Nghĩa Đối Với Lịch Sử Dân Tộc:"}</span>
               </div>
-              <p className="significance-desc">{item.significance}</p>
+              <p className="significance-desc">{item.significance || item.result}</p>
             </div>
           )}
 

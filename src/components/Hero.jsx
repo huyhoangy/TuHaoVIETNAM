@@ -1,9 +1,37 @@
-import React from 'react';
-import { Shield, Sparkles, Scroll, ArrowRight, Award, Compass, Search } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Shield, Sparkles, Scroll, ArrowRight, Award, Compass, Search, X } from 'lucide-react';
 import DongSonDrum from './DongSonDrum';
+import SearchDropdown from './SearchDropdown';
 import { STATS_SUMMARY } from '../data/historyData';
 
-export default function Hero({ onExploreClick, searchQuery, setSearchQuery }) {
+export default function Hero({ onExploreClick, searchQuery, setSearchQuery, onOpenSearch, onSelectItem }) {
+  const heroTags = [
+    { label: "Vua Hùng", query: "Vua Hùng" },
+    { label: "Hai Bà Trưng", query: "Hai Bà Trưng" },
+    { label: "Bạch Đằng", query: "Bạch Đằng" },
+    { label: "Lý Thường Kiệt", query: "Lý Thường Kiệt" },
+    { label: "Trần Hưng Đạo", query: "Trần Hưng Đạo" },
+    { label: "Lê Lợi", query: "Lê Lợi" },
+    { label: "Quang Trung", query: "Quang Trung" },
+    { label: "Bác Hồ", query: "Hồ Chí Minh" },
+    { label: "Điện Biên Phủ", query: "Điện Biên Phủ" },
+    { label: "Tràng An", query: "Tràng An" }
+  ];
+
+  const handleFocus = () => {
+    if (onOpenSearch) onOpenSearch();
+  };
+
+  const handleTagClick = (tagQuery) => {
+    setSearchQuery(tagQuery);
+    if (onOpenSearch) onOpenSearch();
+  };
+
+  const handleClear = (e) => {
+    e.stopPropagation();
+    setSearchQuery('');
+  };
+
   return (
     <section className="hero-section">
       {/* Background Ambient Glows */}
@@ -52,25 +80,47 @@ export default function Hero({ onExploreClick, searchQuery, setSearchQuery }) {
             </a>
           </div>
 
-          {/* Quick Search in Hero */}
+          {/* Quick Search in Hero with Live Interactive Results */}
           <div className="hero-search-wrapper">
-            <div className="hero-search-inner">
+            <div className="hero-search-inner" onClick={handleFocus}>
               <Search size={20} className="hero-search-icon" />
               <input
                 type="text"
                 placeholder="Tìm kiếm: Vua Hùng, Hai Bà Trưng, Trần Hưng Đạo, Quang Trung, 1945..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={handleFocus}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  if (onOpenSearch) onOpenSearch();
+                }}
                 className="hero-search-input"
               />
               {searchQuery && (
                 <button 
                   className="hero-search-clear" 
-                  onClick={() => setSearchQuery('')}
+                  onClick={handleClear}
+                  aria-label="Xóa từ khóa"
                 >
-                  Xóa
+                  <X size={14} /> Xóa
                 </button>
               )}
+            </div>
+
+            {/* Quick Keyword Pills without icon */}
+            <div className="hero-quick-tags">
+              <span className="quick-tags-title">Gợi ý:</span>
+              <div className="quick-tags-container">
+                {heroTags.map(tag => (
+                  <button
+                    key={tag.label}
+                    type="button"
+                    className="hero-tag-btn"
+                    onClick={() => handleTagClick(tag.query)}
+                  >
+                    {tag.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

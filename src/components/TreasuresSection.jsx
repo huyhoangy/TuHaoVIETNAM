@@ -46,7 +46,7 @@ export default function TreasuresSection() {
 
               <div className="treasure-footer">
                 <span className="treasure-highlight">
-                  <Landmark size={15} /> Di Sản Dân Tộc Trường Tồn
+                  <Landmark size={15} /> {item.badge || "Di Sản Dân Tộc Trường Tồn"}
                 </span>
               </div>
             </div>

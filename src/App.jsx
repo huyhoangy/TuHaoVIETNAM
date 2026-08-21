@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import SearchDropdown from './components/SearchDropdown';
 import TimelineSection from './components/TimelineSection';
 import HeroesSection from './components/HeroesSection';
 import BattlesSection from './components/BattlesSection';
@@ -12,6 +13,7 @@ import './App.css';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [selectedModalItem, setSelectedModalItem] = useState(null);
 
   const handleOpenModal = (item) => {
@@ -25,16 +27,43 @@ export default function App() {
   return (
     <div className="app-root">
       {/* Navigation Header */}
-      <Navbar
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-      />
+      <Navbar />
 
       {/* Hero Section */}
       <Hero
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onSelectItem={handleOpenModal}
       />
+
+      {/* Top-Level Global Search Dropdown Overlay */}
+      {isSearchOpen && (
+        <SearchDropdown
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          isOpen={isSearchOpen}
+          onClose={() => setIsSearchOpen(false)}
+          onSelectItem={handleOpenModal}
+        />
+      )}
+
+      {/* Active Search Banner Indicator if searching and modal/dropdown is closed */}
+      {searchQuery && !isSearchOpen && (
+        <div className="active-search-banner container">
+          <div className="active-search-badge glass-panel">
+            <span className="search-banner-text">
+              🔍 Đang lọc dữ liệu theo từ khóa: "<strong>{searchQuery}</strong>"
+            </span>
+            <button 
+              className="btn-clear-search" 
+              onClick={() => setSearchQuery('')}
+            >
+              ✕ Xóa bộ lọc
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* 4000-Year Interactive Timeline */}
       <TimelineSection

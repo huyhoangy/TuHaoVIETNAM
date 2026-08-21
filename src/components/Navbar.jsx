@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, SkipForward, Menu, X, Search, Music, Disc } from 'lucide-react';
+import { Volume2, VolumeX, SkipForward, Menu, X, Music, Disc } from 'lucide-react';
 import { audioEngine, PLAYLIST } from '../utils/audio';
 
-export default function Navbar({ onSearchClick, searchQuery, setSearchQuery }) {
+export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [currentTrack, setCurrentTrack] = useState(PLAYLIST[0]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [showSearchInput, setShowSearchInput] = useState(false);
   const [showPlaylistDropdown, setShowPlaylistDropdown] = useState(false);
 
   useEffect(() => {
@@ -78,27 +77,8 @@ export default function Navbar({ onSearchClick, searchQuery, setSearchQuery }) {
           ))}
         </nav>
 
-        {/* Actions (Search, Audio Toggle, CTA) */}
+        {/* Actions (Audio Toggle, Mobile Menu) */}
         <div className="navbar-actions">
-          {/* Quick Search */}
-          <div className={`nav-search-box ${showSearchInput ? 'active' : ''}`}>
-            <input
-              type="text"
-              placeholder="Tìm vua, tướng, triều đại, sự kiện..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="nav-search-input"
-            />
-            <button 
-              onClick={() => setShowSearchInput(!showSearchInput)}
-              className="nav-action-btn"
-              title="Tìm kiếm sự kiện, danh nhân"
-              aria-label="Tìm kiếm"
-            >
-              <Search size={18} />
-            </button>
-          </div>
-
           {/* Audio Player Controls */}
           <div className="audio-control-group">
             <button
@@ -147,17 +127,6 @@ export default function Navbar({ onSearchClick, searchQuery, setSearchQuery }) {
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
         <div className="mobile-drawer glass-panel">
-          <div className="mobile-search-wrapper">
-            <Search size={18} className="mobile-search-icon" />
-            <input
-              type="text"
-              placeholder="Tìm triều đại, anh hùng, sự kiện..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="mobile-search-input"
-            />
-          </div>
-
           <div className="mobile-nav-links">
             {navLinks.map((link) => (
               <a
