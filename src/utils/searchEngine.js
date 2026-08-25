@@ -15,7 +15,7 @@ export function removeDiacritics(str) {
 }
 
 /**
- * Global search across all historical datasets
+ * Global search across all historical datasets with smart token and phrase matching
  */
 export function searchAllHistory(query) {
   if (!query || !query.trim()) {
@@ -29,46 +29,90 @@ export function searchAllHistory(query) {
     };
   }
 
-  const q = query.trim().toLowerCase();
-  const qNorm = removeDiacritics(query.trim());
+  const rawQuery = query.trim();
+  const q = rawQuery.toLowerCase();
+  const qNorm = removeDiacritics(rawQuery);
 
-  const matchText = (text) => {
-    if (!text) return false;
+  // Stopwords in Vietnamese query phrases to ignore for keyword matching
+  const stopWords = new Set([
+    'la', 'ai', 'la ai', 'ke', 've', 'ke ve', 'nhu', 'the', 'nao', 'the nao', 
+    'nhu the nao', 'gi', 'la gi', 'co', 'gi', 'sao', 'tai sao', 'vi sao', 'khi nao',
+    'nam', 'cua', 'va', 'trong', 'o', 'tai', 'duoc', 'nhung', 'cac', 'mot', 'cho', 'toi', 'biet'
+  ]);
+
+  // Extract meaningful search tokens
+  const words = qNorm.split(/\s+/).filter(w => w.length > 1 && !stopWords.has(w));
+
+  const scoreText = (text, boost = 1) => {
+    if (!text) return 0;
     const t = String(text).toLowerCase();
     const tNorm = removeDiacritics(String(text));
-    return t.includes(q) || tNorm.includes(qNorm);
+
+    let score = 0;
+    // Exact substring match
+    if (t.includes(q) || tNorm.includes(qNorm)) {
+      score += 100 * boost;
+    }
+
+    // Token match
+    for (const w of words) {
+      if (tNorm.includes(w)) {
+        score += 15 * boost;
+      }
+    }
+    return score;
   };
 
   // 1. Search Legendary Heroes
-  const matchedHeroes = HEROES_DATA.filter(h => 
-    matchText(h.name) ||
-    matchText(h.title) ||
-    matchText(h.era) ||
-    matchText(h.feats) ||
-    matchText(h.badge) ||
-    matchText(h.weapon) ||
-    matchText(h.quote) ||
-    matchText(h.longDesc)
-  ).map(h => ({ 
-    ...h, 
-    type: 'hero', 
-    typeLabel: 'Anh Hùng Tiêu Biểu',
-    sectionId: 'heroes'
-  }));
+  const matchedHeroes = HEROES_DATA.map(h => {
+    let score = 0;
+    score += scoreText(h.name, 3.0);
+    score += scoreText(h.title, 2.0);
+    score += scoreText(h.era, 1.5);
+    score += scoreText(h.feats, 1.5);
+    score += scoreText(h.badge, 1.2);
+    score += scoreText(h.weapon, 1.0);
+    score += scoreText(h.quote, 1.0);
+    score += scoreText(h.longDesc, 0.8);
+    return { ...h, type: 'hero', typeLabel: 'Anh Hùng Tiêu Biểu', sectionId: 'heroes', _score: score };
+  }).filter(h => h._score > 0)
+    .sort((a, b) => b._score - a._score);
 
-  // 2. Search Timeline Milestones
+  // 2. Search Battles
+  const matchedBattles = BATTLES_DATA.map(b => {
+    let score = 0;
+    score += scoreText(b.name, 3.0);
+    score += scoreText(b.period, 2.0);
+    score += scoreText(b.commander, 2.5);
+    score += scoreText(b.tactic, 1.5);
+    score += scoreText(b.result, 1.5);
+    score += scoreText(b.description, 1.0);
+    return {
+      ...b,
+      title: b.name,
+      desc: b.description,
+      badge: "Chiến Công Hiển Hách",
+      type: 'battle',
+      typeLabel: 'Chiến Công Hiển Hách',
+      sectionId: 'battles',
+      _score: score
+    };
+  }).filter(b => b._score > 0)
+    .sort((a, b) => b._score - a._score);
+
+  // 3. Search Timeline Milestones
   const matchedMilestones = [];
   HISTORICAL_ERAS.forEach(era => {
     era.details.forEach(m => {
-      if (
-        matchText(m.title) ||
-        matchText(m.desc) ||
-        matchText(m.year) ||
-        matchText(m.location) ||
-        matchText(m.significance) ||
-        matchText(era.name) ||
-        matchText(era.badge)
-      ) {
+      let score = 0;
+      score += scoreText(m.title, 3.0);
+      score += scoreText(m.year, 2.0);
+      score += scoreText(m.location, 1.5);
+      score += scoreText(m.desc, 1.0);
+      score += scoreText(m.significance, 1.2);
+      score += scoreText(era.name, 1.5);
+
+      if (score > 0) {
         matchedMilestones.push({
           ...m,
           name: m.title,
@@ -77,62 +121,54 @@ export function searchAllHistory(query) {
           badge: era.badge || "Mốc Lịch Sử",
           type: 'milestone',
           typeLabel: 'Cột Mốc Lịch Sử',
-          sectionId: 'timeline'
+          sectionId: 'timeline',
+          _score: score
         });
       }
     });
   });
-
-  // 3. Search Battles
-  const matchedBattles = BATTLES_DATA.filter(b => 
-    matchText(b.name) ||
-    matchText(b.period) ||
-    matchText(b.commander) ||
-    matchText(b.tactic) ||
-    matchText(b.result) ||
-    matchText(b.description)
-  ).map(b => ({
-    ...b,
-    title: b.name,
-    desc: b.description,
-    badge: "Chiến Công Hiển Hách",
-    type: 'battle',
-    typeLabel: 'Chiến Công Hiển Hách',
-    sectionId: 'battles'
-  }));
+  matchedMilestones.sort((a, b) => b._score - a._score);
 
   // 4. Search UNESCO Treasures & Heritages
-  const matchedTreasures = TREASURES_DATA.filter(t => 
-    matchText(t.name) ||
-    matchText(t.period) ||
-    matchText(t.category) ||
-    matchText(t.location) ||
-    matchText(t.desc) ||
-    matchText(t.badge)
-  ).map(t => ({
-    ...t,
-    title: t.name,
-    type: 'treasure',
-    typeLabel: 'Di Sản UNESCO',
-    sectionId: 'treasures'
-  }));
+  const matchedTreasures = TREASURES_DATA.map(t => {
+    let score = 0;
+    score += scoreText(t.name, 3.0);
+    score += scoreText(t.period, 1.5);
+    score += scoreText(t.category, 1.5);
+    score += scoreText(t.location, 1.5);
+    score += scoreText(t.desc, 1.0);
+    score += scoreText(t.badge, 1.2);
+    return {
+      ...t,
+      title: t.name,
+      type: 'treasure',
+      typeLabel: 'Di Sản UNESCO',
+      sectionId: 'treasures',
+      _score: score
+    };
+  }).filter(t => t._score > 0)
+    .sort((a, b) => b._score - a._score);
 
   // 5. Search Declarations of Independence
-  const matchedDeclarations = DECLARATIONS_DATA.filter(d => 
-    matchText(d.title) ||
-    matchText(d.author) ||
-    matchText(d.year) ||
-    matchText(d.excerpt) ||
-    matchText(d.translation) ||
-    matchText(d.context)
-  ).map(d => ({
-    ...d,
-    name: d.title,
-    desc: d.excerpt,
-    type: 'declaration',
-    typeLabel: 'Tuyên Ngôn Độc Lập',
-    sectionId: 'declarations'
-  }));
+  const matchedDeclarations = DECLARATIONS_DATA.map(d => {
+    let score = 0;
+    score += scoreText(d.title, 3.0);
+    score += scoreText(d.author, 2.5);
+    score += scoreText(d.year, 2.0);
+    score += scoreText(d.excerpt, 1.5);
+    score += scoreText(d.translation, 1.2);
+    score += scoreText(d.context, 1.0);
+    return {
+      ...d,
+      name: d.title,
+      desc: d.excerpt,
+      type: 'declaration',
+      typeLabel: 'Tuyên Ngôn Độc Lập',
+      sectionId: 'declarations',
+      _score: score
+    };
+  }).filter(d => d._score > 0)
+    .sort((a, b) => b._score - a._score);
 
   const totalCount = matchedHeroes.length + 
                      matchedMilestones.length + 

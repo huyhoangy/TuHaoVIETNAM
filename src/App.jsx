@@ -8,6 +8,7 @@ import BattlesSection from './components/BattlesSection';
 import DeclarationsSection from './components/DeclarationsSection';
 import TreasuresSection from './components/TreasuresSection';
 import ModalDetail from './components/ModalDetail';
+import HistoryAiChat from './components/HistoryAiChat';
 import Footer from './components/Footer';
 import './App.css';
 
@@ -95,6 +96,9 @@ export default function App() {
           onClose={handleCloseModal}
         />
       )}
+
+      {/* Interactive History AI Chatbot Widget */}
+      <HistoryAiChat />
 
       {/* Footer & Sacred Tribute */}
       <Footer />
