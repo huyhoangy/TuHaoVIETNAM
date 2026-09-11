@@ -41,11 +41,11 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Dòng Lịch Sử", href: "#timeline" },
-    { name: "Anh Hùng Dân Tộc Tiêu Biểu", href: "#heroes" },
-    { name: "Chiến Công Hiển Hách", href: "#battles" },
-    { name: "Tuyên Ngôn Độc Lập", href: "#declarations" },
+    { name: "Anh Hùng Dân Tộc", href: "#heroes" },
+    { name: "Chiến Công", href: "#battles" },
+    { name: "Tuyên Ngôn", href: "#declarations" },
     { name: "Di Sản Quốc Gia", href: "#treasures" },
-    { name: "Đấu Trường Khảo Thí", href: "#quiz" },
+    { name: "Khảo Thí AI", href: "#quiz" },
   ];
 
   return (
