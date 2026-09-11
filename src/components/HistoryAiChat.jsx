@@ -34,6 +34,19 @@ export default function HistoryAiChat() {
   };
 
   useEffect(() => {
+    const handleOpenQuery = (e) => {
+      const query = e.detail?.query;
+      if (query) {
+        setIsOpen(true);
+        handleSendMessage(query);
+      }
+    };
+
+    window.addEventListener('OPEN_AI_CHAT_WITH_QUERY', handleOpenQuery);
+    return () => window.removeEventListener('OPEN_AI_CHAT_WITH_QUERY', handleOpenQuery);
+  }, []);
+
+  useEffect(() => {
     if (isOpen) {
       scrollToBottom();
       setTimeout(() => inputRef.current?.focus(), 150);

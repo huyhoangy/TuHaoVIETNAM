@@ -7,6 +7,7 @@ import HeroesSection from './components/HeroesSection';
 import BattlesSection from './components/BattlesSection';
 import DeclarationsSection from './components/DeclarationsSection';
 import TreasuresSection from './components/TreasuresSection';
+import QuizSection from './components/QuizSection';
 import ModalDetail from './components/ModalDetail';
 import HistoryAiChat from './components/HistoryAiChat';
 import Footer from './components/Footer';
@@ -88,6 +89,9 @@ export default function App() {
 
       {/* National Cultural Treasures */}
       <TreasuresSection />
+
+      {/* Đấu Trường Trắc Nghiệm Sử Việt */}
+      <QuizSection />
 
       {/* Comprehensive Historical Modal */}
       {selectedModalItem && (

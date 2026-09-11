@@ -45,6 +45,7 @@ export default function Navbar() {
     { name: "Chiến Công Hiển Hách", href: "#battles" },
     { name: "Tuyên Ngôn Độc Lập", href: "#declarations" },
     { name: "Di Sản Quốc Gia", href: "#treasures" },
+    { name: "Đấu Trường Khảo Thí", href: "#quiz" },
   ];
 
   return (
